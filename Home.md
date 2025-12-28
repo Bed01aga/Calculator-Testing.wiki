@@ -20,20 +20,59 @@ Tento dokument obsahuje hierarchicky strukturovaný seznam testovacích případ
 ### TS-01: Ověření funkčnosti tlačítek
 *Cíl: Komplexní ověření stability, odezvy a chování grafického rozhraní (GUI) při interakci.*
 
-| ID | Název testu | Kroky testu | Očekávaný výsledek | Skutečný výsledek | Status |
+| ID | Název testu | Kroky testu | Očekávaný výsledek | Skutečný výsledek | Stav |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **TC-01.1** | Číselná klávesnice (0-9) | Postupně kliknout na každé číselné tlačítko. | Každé číslo se správně zapíše do pole. | | |
-| **TC-01.2** | Funkční operátory (+, -, *, /) | Postupně kliknout na tlačítka operátorů. | Symboly operátorů se korektně zobrazují v poli. | | |
-| **TC-01.3** | Tlačítko "=" bez vstupu | Spustit aplikaci a ihned kliknout na "=". | Aplikace nespadne; pole zůstane prázdné nebo 0. | | |
-| **TC-01.4** | Tlačítko "=" po výrazu | Zadat validní výraz (např. "5+5") a kliknout na "=". | Výraz se vyhodnotí a zobrazí se správný výsledek. | | |
-| **TC-01.5** | Tlačítko "R" (Reset) | Zadat libovolný text a kliknout na "R". | Pole se vymaže a aplikace se vrátí do výchozího stavu. | | |
-| **TC-01.6** | Tlačítko "Del" (jeden znak) | Zadat "123" a kliknout jednou na "Del". | Z displeje zmizí poslední znak, zůstane hodnota "12". | | |
-| **TC-01.7** | Tlačítko "Del" (prázdné pole) | Kliknout na "Del" při prázdném vstupním poli. | Aplikace na akci nereaguje; nedojde k pádu. | | |
-| **TC-01.8** | Tlačítko "Off" | Kliknout na tlačítko "Off". | Aplikace se okamžitě ukončí a proces se uzavře. | | |
-| **TC-01.9** | Opakovaný stisk operátoru | Kliknout na tlačítko "+" vícekrát za sebou. | Logika aplikace ošetří vstup (např. ignoruje duplicity). | | |
-| **TC-01.10** | Rychlé klikání (Stress UI) | Provést sérii velmi rychlých kliknutí na tlačítka. | Rozhraní nezamrzne a všechny vstupy jsou registrovány. | | |
-| **TC-01.11** | Přetečení displeje (Overflow) | Klikat na "9", dokud délka nepřesáhne šířku okna. | Text nepřetéká z pole (řešeno ořezem/posuvníkem). | | |
-| **TC-01.12** | Kombinovaný vstup (Myš + Klávesnice) | Kliknout na "1" myší a stisknout "2" na klávesnici. | Aplikace přijme oba vstupy a zobrazí hodnotu "12". | | |
-| **TC-01.13** | Tlačítko "R" během výpočtu | Zadat část výrazu a stisknout tlačítko "R". | Dojde k okamžitému vymazání rozpracované operace. | | |
-| **TC-01.14** | Vizuální zpětná vazba (Hover) | Najet kurzorem myši na tlačítko bez kliknutí. | Tlačítko vizuálně změní stav (např. změna barvy). | | |
-| **TC-01.15** | Dlouhé držení tlačítka | Stisknout a držet tlačítko "Del" nebo číselné tlačítko. | Aplikace provede akci jednou nebo opakovaně (dle UX). | | |
+| **TC-01.1** | Číselná klávesnice v UI (0-9) | Postupně kliknout myší na každé číselné tlačítko v rozhraní. | Na displeji se zobrazí sekvence "0123456789". | **CHYBA:** Tlačítko "7" v UI zapisuje číslici "4". Výsledek na displeji: "0123456489". | **FAIL** |
+| **TC-01.2** | Funkční operátory v UI (+, -, *, /) | Postupně kliknout na tlačítka operátorů v UI. | Symboly se zobrazují v pořadí: "+-* /". | **CHYBA:** Po stisknutí symbolu násobení "*" se následující operátor duplikuje. Výsledek na displeji: "+-* //". | **FAIL** |
+| **TC-01.3** | Tlačítko "=" bez vstupu | Spustit aplikaci a ihned kliknout na "=". | Aplikace nespadne; pole zůstane prázdné nebo 0. | **CHYBA:** Aplikace zobrazí chybovou hlášku "Error!". | **FAIL** |
+| **TC-01.4** | Tlačítko "=" po výrazu | Zadat validní výraz (např. "5+5") a kliknout na "=". | Výraz se vyhodnotí a zobrazí se správný výsledek. | Odpovídá očekávání; kalkulačka zobrazí celý výraz i s výsledkem (např. "1+1=2"). | **PASS** |
+| **TC-01.5** | Tlačítko "R" (Reset) | Zadat libovolný text a kliknout na "R". | Pole se vymaže a aplikace se vrátí do výchozího stavu. | **CHYBA:** Tlačítko funguje jako "Backspace" (maže pouze poslední znak), nikoliv jako Reset. | **FAIL** |
+| **TC-01.6** | Tlačítko "Del" (jeden znak) | Zadat "123" a kliknout jednou na "Del". | Z displeje zmizí poslední znak, zůstane hodnota "12". | **CHYBA:** Tlačítko funguje jako "Clear All" (smaže celý obsah pole), nikoliv jako Delete. | **FAIL** |
+| **TC-01.7** | Tlačítko "Del" (prázdné pole) | Kliknout na "Del" při prázdném vstupním poli. | Aplikace na akci nereaguje; nedojde k pádu. | Odpovídá očekávání. Žádná negativní reakce aplikace. | **PASS** |
+| **TC-01.8** | Tlačítko "Off" | Kliknout na tlačítko "Off". | Aplikace se okamžitě ukončí a proces se uzavře. | **KRITICKÁ CHYBA:** Aplikace po kliknutí zamrzne a ukončí se až po cca 20 sekundách. Nutné násilné ukončení přes Správce úloh. | **FAIL** |
+| **TC-01.9** | Opakovaný stisk operátoru | Kliknout na tlačítka operátorů vícekrát za sebou. | Logika aplikace ošetří vstup (např. ignoruje duplicity). | **CHYBA:** Vstupy `1++1` a `1--1` projdou. Zadání více než dvou operátorů `+`/`-` nebo více než jednoho `*`/`/` vyvolá "Error!". | **FAIL** |
+| **TC-01.10** | Rychlé klikání (Stress UI) | Provést sérii velmi rychlých kliknutí na tlačítka. | Rozhraní nezamrzne a všechny vstupy jsou registrovány. | Odpovídá očekávání. GUI zůstává responzivní. | **PASS** |
+| **TC-01.11** | Přetečení displeje (Overflow) | Klikat na "9", dokud délka nepřesáhne šířku okna. | Text nepřetéká z pole (řešeno ořezem/posuvníkem). | Odpovídá očekávání. Vizuální pole je správně ošetřeno. | **PASS** |
+| **TC-01.12** | Vstup přes Numpad klávesnici | Stisknout klávesu "7" na numerickém bloku fyzické klávesnice. | Na displeji se zobrazí číslice "7". | Odpovídá očekávání; vstup z klávesnice funguje správně na rozdíl od UI tlačítka. | **PASS** |
+| **TC-01.13** | Tlačítko "R" během výpočtu | Zadat část výrazu (např. "10 + ") a stisknout "R". | Dojde k okamžitému vymazání celé rozpracované operace. | **FAIL:** Kvůli chybné implementaci (TC-01.5) dojde pouze k smazání posledního znaku, nikoliv celého výrazu. | **FAIL** |
+| **TC-01.14** | Vizuální zpětná vazba (Hover) | Najet kurzorem myši na tlačítko bez kliknutí. | Tlačítko vizuálně změní stav (např. změna barvy). | Odpovídá očekávání. Tlačítka reagují na přítomnost kurzoru. | **PASS** |
+| **TC-01.15** | Dlouhé držení tlačítka | Stisknout a držet tlačítko "Del" nebo číselné tlačítko. | Aplikace provede akci jednou nebo opakovaně. | Odpovídá očekávání. Akce se provede korektně. | **PASS** |
+---
+
+### TS-02: Aritmetické operace
+*Cíl: Ověření matematické přesnosti algoritmu, dodržování priority operací a správného zpracování různých číselných řad.*
+
+| ID | Název testu | Kroky testu | Očekávaný výsledek | Skutečný výsledek | Stav |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **TC-02.1** | Základní sčítání | Zadat `125 + 125` a kliknout na `=`. | Výsledek je `250`. | Odpovídá očekávání. | **PASS** |
+| **TC-02.2** | Základní odčítání | Zadat `500 - 150` a kliknout na `=`. | Výsledek je `350`. | Odpovídá očekávání. | **PASS** |
+| **TC-02.3** | Odčítání do záporu | Zadat `10 - 20` a kliknout na `=`. | Výsledek je `-10`. | Odpovídá očekávání. | **PASS** |
+| **TC-02.4** | Základní násobení | Zadat `12 * 12` a kliknout na `=`. | Výsledek je `144`. | Odpovídá očekávání. | **PASS** |
+| **TC-02.5** | Násobení nulou | Zadat `999 * 0` a kliknout na `=`. | Výsledek je `0`. | Odpovídá očekávání. | **PASS** |
+| **TC-02.6** | Dělení beze zbytku | Zadat `100 / 4` a kliknout na `=`. | Výsledek je `25`. | Odpovídá očekávání. | **PASS** |
+| **TC-02.7** | Dělení se zbytkem (float) | Zadat `5 / 2` a kliknout na `=`. | Výsledek je `2.5`. | Odpovídá očekávání. | **PASS** |
+| **TC-02.8** | Priorita operací (BODMAS) | Zadat `2 + 2 * 2` a kliknout na `=`. | Výsledek je `6`. | **CHYBA:** Aplikace nezvládá více operátorů a zobrazí "Error!". | **FAIL** |
+| **TC-02.9** | Priorita operací se závorkami | Zadat `(2 + 2) * 2`. | Výsledek je `8`. | **CHYBA:** Závorky nejsou podporovány; výsledkem je "Error!". | **FAIL** |
+| **TC-02.10** | Řetězení stejných operací | Zadat `10 + 10 + 10 + 10`. | Výsledek je `40`. | **CHYBA:** Aplikace nezvládá řetězení více operací; zobrazí "Error!". | **FAIL** |
+| **TC-02.11** | Práce s velmi velkými čísly | Zadat `9999999 * 9999999`. | Výsledek `99,999,980,000,001`. | **KRITICKÁ CHYBA:** Dojde k přetečení (overflow), kalkulačka zobrazí `0`. | **FAIL** |
+| **TC-02.12** | Odčítání od nuly | Zadat `0 - 5` a kliknout na `=`. | Výsledek je `-5`. | Odpovídá očekávání. | **PASS** |
+| **TC-02.13** | Dělení jedničkou | Zadat `50 / 1` a kliknout na `=`. | Výsledek je `50`. | Odpovídá očekávání. | **PASS** |
+| **TC-02.14** | Výpočet s desetinným číslem | Zadat `0.5 * 10` přes klávesnici. | Výsledek je `5`. | Odpovídá očekávání (funguje pouze přes klávesnici). | **PASS** |
+| **TC-02.15** | Postupný výpočet | `5 + 5 =` (výsledek 10), poté kliknout na `* 2 =`. | Výsledek je `20`. | **CHYBA:** Aplikace neudrží výsledek pro další operaci a vyhodí "Error!". | **FAIL** |
+
+### TS-03: Mezní stavy a stabilita (Negative Testing)
+*Cíl: Prověření odolnosti aplikace proti nevalidním vstupům, extrémním hodnotám a neočekávanému chování uživatele.*
+
+| ID | Název testu | Kroky testu | Očekávaný výsledek | Skutečný výsledek | Stav |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **TC-03.1** | Vkládání nečíselných znaků | Kliknout do pole a zadat "adw" pomocí klávesnice. | Pole ignoruje nečíselné znaky; text se nezobrazí. | **CHYBA:** Pole pro výpočet nekontroluje vstup a umožňuje zadávání písmen. | **FAIL** |
+| **TC-03.2** | Vkládání speciálních znaků | Pokusit se zadat znaky jako `@ # $ % ^ &`. | Pole ignoruje speciální znaky. | **CHYBA:** Stejně jako u TC-03.1, aplikace umožňuje zadávání speciálních znaků. | **FAIL** |
+| **TC-03.3** | Prázdný výpočet | Spustit aplikaci a ihned kliknout na tlačítko `=`. | Aplikace nespadne; zobrazí 0 nebo nic. | **CHYBA:** Aplikace zobrazí chybovou hlášku "Error!". | **FAIL** |
+| **TC-03.4** | Dělení nulou | Zadat výraz `10 / 0` a kliknout na `=`. | Aplikace zobrazí "Dělení nulou nelze" nebo "Infinity". | **KRITICKÁ CHYBA:** Dojde k okamžitému pádu (crash) celé aplikace. | **FAIL** |
+| **TC-03.5** | Vložení extrémně dlouhého čísla | Vložit (Ctrl+V) číslo s více než 1000 ciframi. | Aplikace nezamrzne a korektně ořízne vstup. | **CHYBA:** Stejné chování jako u TC-02.11 (přetečení na 0). | **FAIL** |
+| **TC-03.6** | Absence konfiguračního souboru | Smazat/přejmenovat `MyCalculatorv1.exe.config`. | Aplikace se spustí s výchozím nastavením. | Odpovídá očekávání. Aplikace se korektně spustila. | **PASS** |
+| **TC-03.7** | Vícenásobné desetinné čárky | Zadat `5.5.5` pomocí klávesnice. | Parser povolí pouze jednu desetinnou čárku. | **CHYBA:** Aplikace nezvládá validaci a vyhodí "Error!". | **FAIL** |
+| **TC-03.8** | Výpočet začínající operátorem | Zadat `+ 5 =` nebo `* 10 =`. | Aplikace nahlásí nevalidní formát nebo ignoruje znak. | **CHYBA:** Aplikace zobrazí "Error!". | **FAIL** |
+| **TC-03.9** | Operátor na konci výrazu | Zadat `5 + 5 +` a kliknout na `=`. | Aplikace nahlásí chybu syntaxe. | **CHYBA:** Aplikace zobrazí "Error!" (potvrzeno již v TC-01.9). | **FAIL** |
+| **TC-03.10** | Extrémní výsledek (Underflow) | Provést výpočet `1 / 999999999`. | Zobrazení velmi malé hodnoty nebo vědeckého zápisu. | Odpovídá očekávání. Výsledek: `1,000000001E-09`. | **PASS** |
+| **TC-03.11** | Pokus o spuštění více instancí | Zkusit spustit aplikaci několikrát za sebou. | Každá instance běží samostatně. | Odpovídá očekávání. Lze spustit více oken najednou. | **PASS** |
