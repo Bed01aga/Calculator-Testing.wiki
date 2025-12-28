@@ -11,7 +11,6 @@ Tento dokument obsahuje hierarchicky strukturovaný seznam testovacích případ
 | **TS-01** | Vysoká | Ověření funkčnosti tlačítek | Kontrola, zda všechna tlačítka v UI reagují na stisk. |
 | **TS-02** | Vysoká | Aritmetické operace | Testování správnosti výpočtů (kladná, záporná, celá čísla). |
 | **TS-03** | Kritická | Mezní stavy a stabilita | Testování dělení nulou, přetečení a nevalidních vstupů. |
-| **TS-04** | Nízká | UI a responzivita | Kontrola vzhledu při změně velikosti okna (Resize). |
 
 ---
 
